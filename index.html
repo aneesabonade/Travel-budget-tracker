@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>מעקב תקציב טיול</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>מעקב תקציב טיול</h1>
+        <p class="subtitle">הוסף הוצאות, סמן כשולם ותראה כמה הטיול עולה לך</p>
+      </header>
+
+      <section class="controls">
+        <div class="inputs">
+          <input
+            id="expense-name"
+            type="text"
+            placeholder="שם הוצאה (לדוגמה: מלון)"
+          />
+          <input
+            id="expense-cost"
+            type="number"
+            min="0"
+            placeholder="עלות (₪)"
+          />
+          <input id="expense-date" type="date" />
+          <button id="add-expense-btn">הוסף הוצאה</button>
+        </div>
+
+        <div class="filters-row">
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">הכל</button>
+            <button class="filter-btn" data-filter="paid">שולם</button>
+            <button class="filter-btn" data-filter="unpaid">לא שולם</button>
+          </div>
+          <button id="sort-date-btn" class="sort-btn">
+            מיין לפי תאריך
+          </button>
+        </div>
+      </section>
+
+      <section class="summary">
+        <span>סה״כ הוצאות: <span id="total-expenses">0</span> ₪</span>
+        <span>שולם: <span id="total-paid">0</span> ₪</span>
+        <span>לא שולם: <span id="total-unpaid">0</span> ₪</span>
+      </section>
+
+      <section class="list-section">
+        <ul id="expenses-list" class="expenses-list"></ul>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

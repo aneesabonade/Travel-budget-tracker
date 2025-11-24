@@ -1,0 +1,239 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0f172a, #0369a1);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  direction: rtl;
+}
+
+.app {
+  background: #0b1220;
+  color: #e5e7eb;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 18px;
+  padding: 20px 22px 26px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.6);
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.app-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #9ca3af;
+}
+
+.controls {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inputs input {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #1f2937;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.inputs input::placeholder {
+  color: #6b7280;
+}
+
+#add-expense-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #16a34a;
+  color: white;
+  font-weight: 600;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+#add-expense-btn:hover {
+  background: #22c55e;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(34, 197, 94, 0.25);
+}
+
+.filters-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.filter-btn,
+.sort-btn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #1f2937;
+  background: #020617;
+  color: #e5e7eb;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.filter-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.sort-btn {
+  white-space: nowrap;
+}
+
+.summary {
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #1f2937;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.summary span span {
+  font-weight: 600;
+}
+
+.list-section {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.expenses-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #020617;
+  border: 1px solid #1f2937;
+  align-items: center;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.expense-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 20px rgba(15, 23, 42, 0.65);
+}
+
+.expense-item.paid {
+  border-color: #22c55e;
+  background: #022c22;
+  opacity: 0.9;
+}
+
+.expense-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expense-title {
+  font-weight: 600;
+}
+
+.expense-meta {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.expense-meta span:not(:last-child)::after {
+  content: "•";
+  margin: 0 4px;
+  color: #4b5563;
+}
+
+.expense-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.expense-actions button {
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.toggle-paid-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.toggle-paid-btn.paid {
+  background: #4b5563;
+}
+
+.delete-btn {
+  background: #b91c1c;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 16px;
+  }
+
+  .inputs {
+    flex-direction: column;
+  }
+
+  .list-section {
+    max-height: none;
+  }
+}
